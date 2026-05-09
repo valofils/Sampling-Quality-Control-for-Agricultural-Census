@@ -1,0 +1,15 @@
+variable,min_val,max_val,severity,description
+age,0,120,High,Age should be between 0-120 years
+hh_size,1,20,High,Household size should be 1-20 members
+land_area,0,500,High,Land area should be 0-500 hectares
+crop_count,0,15,Medium,Number of crops should be 0-15
+income_monthly,0,1000000,High,Monthly income range validation
+education_years,0,25,High,Education years should be 0-25
+household_members,1,25,High,Number of household members 1-25
+animals_cattle,0,1000,Medium,Cattle count 0-1000 head
+animals_goats,0,1000,Medium,Goats count 0-1000 head
+animals_sheep,0,1000,Medium,Sheep count 0-1000 head
+field_duration_minutes,10,120,Medium,Interview duration 10-120 minutes
+gps_latitude,-90,90,Critical,GPS latitude must be -90 to 90
+gps_longitude,-180,180,Critical,GPS longitude must be -180 to 180
+farm_visits,0,5,Low,Number of farm visits for this household

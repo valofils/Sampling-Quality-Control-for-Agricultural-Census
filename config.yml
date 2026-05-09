@@ -1,0 +1,215 @@
+# Agricultural Census QC System Configuration
+# Last Updated: 2024
+
+# ============================================================================
+# CENSUS PARAMETERS
+# ============================================================================
+CENSUS_NAME: "National Agricultural Census"
+CENSUS_YEAR: 2024
+PROVINCES: 12
+TARGET_SAMPLE_SIZE: 5000
+
+PROVINCE_LIST:
+  - "North"
+  - "Northeast"
+  - "Central"
+  - "East"
+  - "Southeast"
+  - "South"
+  - "Southwest"
+  - "West"
+  - "Northwest"
+  - "Northern Central"
+  - "Southern Central"
+  - "Capital Region"
+
+# ============================================================================
+# DATA PATHS
+# ============================================================================
+DATA:
+  RAW_DATA_DIR: "./data/raw/"
+  PROCESSED_DATA_DIR: "./data/processed/"
+  SAMPLE_FRAME: "./01_sampling_design/sample_frame_selected.csv"
+  COLLECTED_DATA: "./data/raw/collected_data.csv"
+  VALIDATION_RULES: "./03_qc_auditing/outlier_rules.csv"
+
+# ============================================================================
+# QC PARAMETERS
+# ============================================================================
+QC:
+  # Data completeness target
+  COMPLETENESS_TARGET: 0.98
+  
+  # Error rate threshold
+  ERROR_RATE_THRESHOLD: 0.02
+  
+  # Enumerator accuracy target
+  ENUMERATOR_ACCURACY_TARGET: 0.95
+  
+  # Required fields for all records
+  REQUIRED_FIELDS:
+    - household_id
+    - enumerator_id
+    - province
+    - district
+    - interview_date
+    - respondent_name
+    - land_area
+    - crops_planted
+  
+  # Critical fields (errors are high severity)
+  CRITICAL_FIELDS:
+    - household_id
+    - gps_latitude
+    - gps_longitude
+    - land_area
+    - hh_size
+  
+  # Field thresholds for anomaly detection
+  NUMERIC_FIELDS:
+    age:
+      min: 0
+      max: 120
+    hh_size:
+      min: 1
+      max: 20
+    land_area:
+      min: 0
+      max: 500
+    crop_count:
+      min: 0
+      max: 15
+    field_duration_minutes:
+      min: 10
+      max: 120
+
+# ============================================================================
+# REPORTING PARAMETERS
+# ============================================================================
+REPORTING:
+  REPORT_DIR: "./04_reporting/outputs/"
+  REPORT_FORMAT: "html"  # html, pdf, csv
+  WEEKLY_REPORT_DAY: "Friday"
+  ARCHIVE_OLD_REPORTS: true
+  REPORT_RECIPIENTS:
+    - "supervisor@census.gov"
+    - "qc.manager@census.gov"
+
+# ============================================================================
+# DASHBOARD PARAMETERS
+# ============================================================================
+DASHBOARD:
+  PORT: 3838
+  REFRESH_INTERVAL_MINUTES: 5
+  CHARTS_PER_PAGE: 6
+  ENABLE_EXPORT: true
+  EXPORT_FORMATS:
+    - csv
+    - pdf
+    - excel
+
+# ============================================================================
+# SUPERVISOR ACCESS
+# ============================================================================
+SUPERVISORS:
+  MAX_RECORDS_PER_VIEW: 100
+  SHOW_DETAILED_FEEDBACK: true
+  ENABLE_FEEDBACK_MESSAGING: true
+  AUTO_EMAIL_ON_CRITICAL_ERRORS: true
+
+# ============================================================================
+# SAMPLING DESIGN PARAMETERS
+# ============================================================================
+SAMPLING:
+  ALLOCATION_METHOD: "neyman"  # neyman or proportional
+  MINIMUM_STRATUM_SIZE: 5
+  DESIGN_EFFECT: 1.5
+  CONFIDENCE_LEVEL: 0.95
+  MARGIN_OF_ERROR: 0.04
+  
+  STRATA:
+    - name: "Small Farms"
+      land_min: 0
+      land_max: 0.5
+      allocation_proportion: 0.30
+    
+    - name: "Medium Farms"
+      land_min: 0.5
+      land_max: 2.0
+      allocation_proportion: 0.35
+    
+    - name: "Large Farms"
+      land_min: 2.0
+      land_max: 5.0
+      allocation_proportion: 0.20
+    
+    - name: "Very Large Farms"
+      land_min: 5.0
+      land_max: 500.0
+      allocation_proportion: 0.15
+
+# ============================================================================
+# FIELDWORK PARAMETERS
+# ============================================================================
+FIELDWORK:
+  # Expected interview duration
+  EXPECTED_DURATION_MINUTES: 25
+  ACCEPTABLE_RANGE: [15, 35]
+  
+  # GPS validation
+  GPS_ACCURACY_THRESHOLD_METERS: 50
+  
+  # Interview timing
+  EARLIEST_INTERVIEW_HOUR: 6
+  LATEST_INTERVIEW_HOUR: 20
+  
+  # Expected field revisits
+  REVISIT_RATE_TARGET: 0.10  # 10% of households revisited for quality check
+
+# ============================================================================
+# ENUMERATOR MANAGEMENT
+# ============================================================================
+ENUMERATORS:
+  MINIMUM_RECORDS_PER_DAY: 3
+  MAXIMUM_RECORDS_PER_DAY: 8
+  
+  # Performance rating thresholds
+  PERFORMANCE_RATINGS:
+    EXCELLENT: 95
+    GOOD: 90
+    ACCEPTABLE: 85
+    POOR: 80
+    CRITICAL: 0
+  
+  # Consequences for low performance
+  AUTO_RETRAINING_THRESHOLD: 85
+  AUTO_SUSPENSION_THRESHOLD: 75
+  
+  # Monitor these metrics
+  MONITORED_METRICS:
+    - error_rate
+    - completion_rate
+    - interview_duration
+    - data_quality_score
+    - respondent_satisfaction
+
+# ============================================================================
+# EXPORT FORMATS
+# ============================================================================
+EXPORT:
+  DEFAULT_FORMAT: "csv"
+  INCLUDE_METADATA: true
+  COMPRESSION: "zip"
+  SAMPLING_WEIGHTS_INCLUDED: true
+  STRATUM_VARIABLES_INCLUDED: true
+
+# ============================================================================
+# SYSTEM PARAMETERS
+# ============================================================================
+SYSTEM:
+  MAX_MEMORY_GB: 8
+  PARALLEL_PROCESSING: true
+  NUM_CORES: 4
+  VERBOSE_LOGGING: true
+  LOG_DIR: "./logs/"
+  SEED_VALUE: 12345

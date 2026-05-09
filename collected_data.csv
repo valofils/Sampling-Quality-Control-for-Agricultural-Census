@@ -1,0 +1,21 @@
+household_id,province,district,enumerator_id,interview_date,respondent_name,respondent_age,marital_status,hh_size,hh_members_listed,hh_head_age,youngest_member_age,land_area,crops_planted,crop1_area,crop2_area,crop3_area,cattle,goats,sheep,poultry,monthly_farm_income,monthly_off_farm_income,interview_duration_minutes,interview_time,gps_latitude,gps_longitude
+HH001,North,North_01,EN001,2024-05-01,Ahmed Hassan,35,Married,5,5,35,3,2.5,3,0.8,1.0,0.7,5,8,3,25,8500,2000,28,09:45:00,16.5432,101.2145
+HH002,North,North_01,EN001,2024-05-01,Fatima Ali,42,Married,6,6,44,2,3.2,4,1.2,1.0,1.0,8,12,5,30,12000,1500,32,10:30:00,16.5498,101.2198
+HH003,North,North_01,EN002,2024-05-01,Mohammed Khan,48,Married,7,7,50,4,5.5,5,1.5,1.5,1.2,15,20,8,50,18500,3000,35,11:15:00,16.5645,101.2312
+HH004,North,North_02,EN002,2024-05-01,Aisha Omar,29,Married,4,4,31,1,1.2,2,0.6,0.6,0,3,4,2,15,6500,800,25,14:20:00,16.6234,101.3456
+HH005,North,North_02,EN003,2024-05-01,Hassan Ibrahim,55,Widowed,3,3,55,8,0.4,1,0.4,0,0,1,2,1,8,3200,500,22,15:10:00,16.6345,101.3512
+HH006,Northeast,NE_01,EN004,2024-05-01,Zainab Ahmed,38,Married,8,8,40,2,4.0,4,1.0,1.2,1.0,10,15,6,40,14000,2200,38,08:30:00,17.2345,103.4567
+HH007,Northeast,NE_01,EN004,2024-05-02,Mustafa Ali,44,Married,6,6,44,3,2.8,3,0.9,1.0,0.8,6,10,4,28,10500,1800,30,10:00:00,17.2412,103.4623
+HH008,Northeast,NE_02,EN005,2024-05-02,Leila Hassan,36,Divorced,2,2,36,15,0.3,1,0.3,0,0,0,1,0,5,2500,1200,18,13:45:00,17.3456,103.5234
+HH009,Central,Cent_01,EN006,2024-05-02,Ibrahim Saleh,52,Married,9,9,52,2,6.2,6,1.5,1.5,1.2,20,25,10,60,22000,3500,42,09:00:00,15.1234,100.4567
+HH010,Central,Cent_01,EN006,2024-05-02,Hana Karim,41,Married,7,7,45,3,3.5,4,0.9,1.0,1.0,8,12,5,35,13500,2000,36,11:30:00,15.1345,100.4623
+HH011,Central,Cent_02,EN007,2024-05-02,Rashid Hamid,33,Single,1,1,33,33,0.2,1,0.2,0,0,0,1,0,3,1800,4500,15,16:20:00,15.2456,100.5234
+HH012,East,East_01,EN008,2024-05-03,Yasmin Malik,39,Married,5,5,41,4,1.8,2,0.9,0.9,0,4,6,2,18,7500,1500,27,10:15:00,18.5432,104.2145
+HH013,East,East_01,EN008,2024-05-03,Khalid Noor,50,Married,8,8,50,2,4.5,5,1.2,1.0,1.0,12,18,7,45,16500,2800,35,12:00:00,18.5498,104.2198
+HH014,East,East_02,EN009,2024-05-03,Nadia Hassan,37,Widowed,4,4,40,6,1.0,2,0.5,0.5,0,2,3,1,10,5000,800,23,14:45:00,18.6234,104.3456
+HH015,Southeast,SE_01,EN010,2024-05-03,Salim Ahmed,45,Married,6,6,46,3,2.2,3,0.7,0.8,0.7,5,8,3,22,8800,1600,29,09:30:00,12.3456,107.6789
+HH016,Southeast,SE_01,EN010,2024-05-03,Fatemah Saeed,44,Married,7,7,47,2,3.8,4,1.0,1.2,1.0,9,14,5,38,14200,2400,34,11:45:00,12.3523,107.6845
+HH017,Southeast,SE_02,EN011,2024-05-04,Jamal Khalil,49,Married,9,9,51,2,5.0,5,1.3,1.2,1.2,14,20,8,50,19500,3200,40,08:15:00,12.4567,107.7890
+HH018,South,South_01,EN012,2024-05-04,Amira Rashid,36,Married,5,5,38,3,1.5,2,0.7,0.8,0,3,5,2,15,6200,1000,24,13:30:00,8.5432,102.2145
+HH019,South,South_01,EN012,2024-05-04,Tariq Hassan,52,Married,8,8,54,2,4.0,4,1.0,1.2,1.0,10,15,6,40,15000,2500,37,15:00:00,8.5498,102.2198
+HH020,South,South_02,EN013,2024-05-04,Layla Ahmed,40,Single,1,1,40,40,0.5,1,0.5,0,0,1,2,0,8,3500,3800,19,16:45:00,8.6234,102.3456
